@@ -1,0 +1,46 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ImageController;
+use App\Http\Controllers\ResultadosController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Auth::routes();
+
+//User Routes
+Route::middleware(['auth','user-role:user'])->group(function()
+{
+    Route::get("/home",[App\Http\Controllers\HomeController::class, 'userHome'])->name("home");
+    Route::resource('/admin/resultados', App\Http\Controllers\ResultadosController::class)
+    ->only(['index', 'store', 'update', 'destroy', 'showGraph']);
+});
+
+//Admin Routes
+Route::middleware(['auth','user-role:admin'])->group(function()
+{
+    Route::get("/admin/home",[App\Http\Controllers\HomeController::class, 'adminHome'])->name("admin.home");
+    Route::get("/admin/candidato",[App\Http\Controllers\CandidatoController::class, 'adminCandidato'])->name("candidato");
+    Route::get('/admin/recintos', [App\Http\Controllers\RecintosController::class, 'index'])->name('recintos.index');
+    // Route::resource('/admin/votos_todos', App\Http\Controllers\VotosTodosController::class)->except(['show']);
+    Route::resource('/admin/votos_todos', App\Http\Controllers\VotosTodosController::class)
+    ->only(['index', 'store', 'update', 'destroy', 'showGraph']);
+    
+    Route::get('/admin/resultados', [ResultadosController::class, 'index'])->name('resultados.index');
+    Route::get('/admin/resultados-json', [ResultadosController::class, 'obtenerResultadosJson']);
+});
+
+Route::resource('images', ImageController::class);

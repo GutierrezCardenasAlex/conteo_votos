@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Resultados extends Model
+{
+    use HasFactory;
+    protected $table = 'resultados'; // Nombre de la tabla en tu base de datos
+    protected $primaryKey = 'id_resultado';
+    public $timestamps = false;
+    protected $fillable = [
+        'c_libre', 'c_pdc','voto_valido', 'voto_blanco', 'voto_nulo'
+    ];
+
+}
